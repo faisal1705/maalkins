@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Content-Security-Policy
+      • No backend, no analytics, no fetch/XHR/WebSocket: connect-src 'none'.
+      • No plugins, frames, media, forms posting anywhere, or <base> tampering.
+      • Images: same-origin + inline data: only (swap in local photos freely).
+      • Fonts: Google Fonts CSS + font files only.
+      • 'unsafe-inline' for script/style exists ONLY because the production build is a
+        single self-contained index.html (JS + CSS are inlined by the bundler). If you
+        switch to external files, remove 'unsafe-inline' from both directives.
+      Note: frame-ancestors can't be set via <meta>; set it as an HTTP header on your host.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#4a0a18" />
+    <meta
+      name="description"
+      content="Maalkin_s — handmade crochet & craft: keychains, totes, everlasting flower bouquets, amigurumi and spiderweb warmers, stitched with sarcasm. Order by DM on Instagram @maalkin_s."
+    />
+    <title>Maalkin_s — handmade chaos, stitched with sarcasm</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <noscript>
+      <style>
+        .intro { display: none !important; }
+        .stage, .word, [data-reveal] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+
+  <body class="is-loading">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ───────────── Cinematic opening curtain -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro__curtain intro__curtain--l"></div>
+      <div class="intro__curtain intro__curtain--r"></div>
+      <div class="intro__stage">
+        <svg class="intro__yarn" viewBox="0 0 600 160" fill="none" aria-hidden="true">
+          <path class="intro__thread" pathLength="1" d="M10 118 C 80 14, 150 18, 160 92 S 96 152, 74 102 S 210 6, 306 82 S 424 152, 474 72 S 560 40, 590 104" />
+        </svg>
+        <p class="intro__word" aria-hidden="true">
+          <span style="--i: 0">M</span><span style="--i: 1">a</span><span style="--i: 2">a</span><span style="--i: 3">l</span><span style="--i: 4">k</span><span style="--i: 5">i</span><span style="--i: 6">n</span><span style="--i: 7">_</span><span style="--i: 8">s</span>
+        </p>
+        <p class="intro__sub">stitched with sarcasm</p>
+      </div>
+      <button type="button" class="intro__skip" id="intro-skip">Skip intro</button>
+    </div>
+
+    <div class="scroll-thread" id="scroll-thread" aria-hidden="true"></div>
+
+    <!-- ───────────── Sticky navigation -->
+    <header class="site-header" id="header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="Maalkin_s — back to top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13" fill="currentColor"/><path d="M6 14c6-6 14-6 20 0M5 19c7-5 15-5 22 0M8 24c5-3 11-3 16 0" stroke="#f6ecd9" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand__text">Maalkin<em>_s</em></span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <a href="#shop" data-nav="shop">Shop</a>
+          <a href="#builder" data-nav="builder">Bouquet Builder</a>
+          <a href="#how" data-nav="how">How to Order</a>
+          <a href="#popups" data-nav="popups">Pop-Ups</a>
+          <a href="#love" data-nav="love">Love</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" class="bag-btn" data-open-bag aria-haspopup="dialog" aria-expanded="false" aria-controls="bag-drawer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="bag-btn__label">Inquiry Bag</span>
+            <span class="bag-btn__count" data-bag-count hidden>0</span>
+          </button>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- React mounts here only to boot the vanilla app (renders nothing) -->
+    <div id="root"></div>
+
+    <!-- ═════════════ HOME PAGE ═════════════ -->
+    <div id="site">
+      <main id="main">
+        <!-- ───────────── Hero -->
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero__bg" aria-hidden="true">
+            <div class="hero__light"></div>
+            <div class="hero__vignette"></div>
+            <div class="hero__grain"></div>
+            <div class="hero__thread hero__thread--a" data-depth="0.5"></div>
+            <div class="hero__thread hero__thread--b" data-depth="0.9"></div>
+          </div>
+
+          <div class="container hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow eyebrow--light stage" style="--d: 0">Handmade crochet &amp; craft · <span>@maalkin_s</span></p>
+              <h1 class="hero__title" id="hero-title">
+                <span class="line"><span class="word" style="--d: 1">Handmade</span> <span class="word" style="--d: 2">chaos,</span></span>
+                <span class="line"><span class="word" style="--d: 3">stitched</span> <span class="word" style="--d: 4">with</span></span>
+                <span class="line"><em class="word word--accent" style="--d: 5">sarcasm.</em></span>
+              </h1>
+              <p class="hero__lede stage" style="--d: 6">
+                Crochet keychains, slouchy bags, flowers that never wilt, grumpy little characters and spiderweb warmers — all made by hand, one imperfect stitch at a time.
+              </p>
+              <div class="hero__cta stage" style="--d: 7">
+                <a class="btn btn--cream" href="#shop">Browse the shelf</a>
+                <a class="btn btn--outline-light" href="#builder">Build a bouquet</a>
+              </div>
+              <ul class="hero__facts stage" style="--d: 8" aria-label="Brand facts">
+                <li><strong>100%</strong> handmade</li>
+                <li><strong>5</strong> craft families</li>
+                <li><strong>0</strong> chill</li>
+              </ul>
+            </div>
+
+            <div class="hero__scene" aria-hidden="true">
+              <div class="scene__layer" data-depth="0.35">
+                <div class="hoop stage" style="--d: 4">
+                  <div class="hoop__ring"></div>
+                  <div class="hoop__fabric" data-art="fl-rose"></div>
+                  <span class="hoop__screw"></span>
+                </div>
+              </div>
+              <div class="scene__layer scene__layer--a" data-depth="1.4"><div class="charm charm--a stage" style="--d: 7" data-art="kc-cherry"></div></div>
+              <div class="scene__layer scene__layer--b" data-depth="1.0"><div class="charm charm--b stage" style="--d: 8" data-art="am-bunny"></div></div>
+              <div class="scene__layer scene__layer--c" data-depth="1.8"><div class="charm charm--c stage" style="--d: 9" data-art="wb-classic"></div></div>
+              <div class="scene__layer scene__layer--d" data-depth="0.8"><p class="scribble stage" style="--d: 10">no refunds on feelings</p></div>
+            </div>
+          </div>
+
+          <a class="hero__scroll stage" style="--d: 11" href="#shop" aria-label="Scroll to the shop"><span>scroll</span><i></i></a>
+        </section>
+
+        <!-- ───────────── Marquee strip -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Crochet keychains ✦ Totes &amp; shoulder bags ✦ Everlasting bouquets ✦ Amigurumi ✦ Spiderweb warmers ✦ Pop-up exhibitions ✦ Stitched with sarcasm ✦ </span>
+            <span>Crochet keychains ✦ Totes &amp; shoulder bags ✦ Everlasting bouquets ✦ Amigurumi ✦ Spiderweb warmers ✦ Pop-up exhibitions ✦ Stitched with sarcasm ✦ </span>
+          </div>
+        </div>
+
+        <!-- ───────────── Catalog -->
+        <section class="section section--paper" id="shop" aria-labelledby="shop-title">
+          <div class="container">
+            <header class="section__head" data-reveal>
+              <p class="eyebrow">The Shelf</p>
+              <h2 id="shop-title">Things we made <em>instead of sleeping</em></h2>
+              <p class="section__lede">Filter by family, search by mood, then tap a piece for the quick view. Prices are indicative — everything is confirmed in the DM.</p>
+            </header>
+
+            <div class="toolbar" data-reveal>
+              <form class="search" id="search-form" role="search" novalidate>
+                <label for="search" class="sr-only">Search the shelf</label>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="search" type="search" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Search: rose, tote, grumpy, web…" aria-describedby="search-hint" />
+                <button type="button" class="search__clear" id="search-clear" aria-label="Clear search" hidden>✕</button>
+              </form>
+              <label class="sort">
+                <span>Sort</span>
+                <select id="sort">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+            <p class="field-hint" id="search-hint" aria-live="polite"></p>
+
+            <div class="chips" id="filters" role="group" aria-label="Filter by category"></div>
+            <div class="chips chips--sub" id="sub-filters" role="group" aria-label="Filter bouquets by flower" hidden></div>
+
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+            <div class="grid" id="product-grid"></div>
+
+            <div class="empty" id="empty" hidden>
+              <p class="empty__title">Nothing matches that. The yarn is judging you.</p>
+              <p>Try a simpler word or clear the filters.</p>
+              <button type="button" class="btn btn--primary" id="empty-reset">Reset filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ───────────── Bouquet & Gift Vibe builder -->
+        <section class="section section--kraft" id="builder" aria-labelledby="builder-title">
+          <div class="container">
+            <header class="section__head" data-reveal>
+              <p class="eyebrow">Interactive</p>
+              <h2 id="builder-title">Bouquet &amp; Gift <em>Vibe Preview</em></h2>
+              <p class="section__lede">Design an everlasting bouquet, pick the vibe, write the card. The preview updates live, then drops into your Inquiry Bag.</p>
+            </header>
+
+            <div class="builder" data-reveal>
+              <div class="builder__controls">
+                <fieldset class="field">
+                  <legend>1 · Flowers</legend>
+                  <div class="picks" id="bq-flowers"></div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="bq-count" class="legend">2 · Stems: <output id="bq-count-out" for="bq-count">7</output></label>
+                  <input type="range" id="bq-count" class="range" min="1" max="12" step="1" value="7" />
+                  <p class="field-hint">1 stem = a single wired stem, no wrap.</p>
+                </div>
+
+                <fieldset class="field">
+                  <legend>3 · Yarn colour</legend>
+                  <div class="picks picks--swatches" id="bq-colors"></div>
+                </fieldset>
+
+                <fieldset class="field" id="bq-wraps-wrap">
+                  <legend>4 · Wrap</legend>
+                  <div class="picks" id="bq-wraps"></div>
+                </fieldset>
+
+                <div class="field">
+                  <label class="check">
+                    <input type="checkbox" id="bq-charm" />
+                    <span>Tie on a tiny crochet heart charm <small>(+₹150)</small></span>
+                  </label>
+                </div>
+
+                <fieldset class="field">
+                  <legend>5 · Gift vibe</legend>
+                  <div class="picks" id="bq-vibes"></div>
+                </fieldset>
+
+                <div class="field field--two">
+                  <div>
+                    <label for="bq-tag" class="legend">Card note</label>
+                    <input type="text" id="bq-tag" maxlength="60" autocomplete="off" placeholder="Sorry I forgot. Again." aria-describedby="bq-tag-hint" />
+                    <p class="field-hint" id="bq-tag-hint" aria-live="polite"></p>
+                  </div>
+                  <div>
+                    <label for="bq-from" class="legend">From</label>
+                    <input type="text" id="bq-from" maxlength="24" autocomplete="off" placeholder="Your name" aria-describedby="bq-from-hint" />
+                    <p class="field-hint" id="bq-from-hint" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder__preview">
+                <div class="preview" id="bq-stage">
+                  <div class="preview__glow" aria-hidden="true"></div>
+                  <div class="preview__art" id="bq-art"></div>
+                  <div class="gift-tag">
+                    <span class="gift-tag__hole" aria-hidden="true"></span>
+                    <p class="gift-tag__text" id="bq-tag-text"></p>
+                    <p class="gift-tag__from" id="bq-tag-from"></p>
+                  </div>
+                  <p class="preview__quip" id="bq-quip" aria-live="polite"></p>
+                </div>
+                <div class="preview__bar">
+                  <div>
+                    <p class="preview__line" id="bq-summary-line"></p>
+                    <p class="preview__price">Estimated <strong id="bq-price"></strong> <small>— confirmed in DM</small></p>
+                  </div>
+                  <button type="button" class="btn btn--primary" id="bq-add">Add to Inquiry Bag</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ───────────── How ordering works -->
+        <section class="section section--paper" id="how" aria-labelledby="how-title">
+          <div class="container">
+            <header class="section__head" data-reveal>
+              <p class="eyebrow">No cart. No checkout. Just chat.</p>
+              <h2 id="how-title">How <em>ordering</em> works</h2>
+              <p class="section__lede">This site is the lookbook; Instagram DM is the counter. Four steps, one thread.</p>
+            </header>
+            <ol class="steps" id="steps"></ol>
+            <div class="center" data-reveal>
+              <button type="button" class="btn btn--primary" data-open-bag>Open my Inquiry Bag</button>
+              <a class="btn btn--ghost" href="https://www.instagram.com/maalkin_s/" target="_blank" rel="noopener noreferrer">Visit @maalkin_s ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ───────────── Exhibition & pop-up timeline -->
+        <section class="section section--wine" id="popups" aria-labelledby="popups-title">
+          <div class="container">
+            <header class="section__head section__head--light" data-reveal>
+              <p class="eyebrow eyebrow--light">Exhibition &amp; Pop-Up</p>
+              <h2 id="popups-title">The chaos, <em>in person</em></h2>
+              <p class="section__lede">Pop-up tables, craft markets and exhibition corners — a timeline of where the yarn has been.</p>
+            </header>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+        </section>
+
+        <!-- ───────────── Customer love & order notes -->
+        <section class="section section--sage" id="love" aria-labelledby="love-title">
+          <div class="container">
+            <header class="section__head" data-reveal>
+              <p class="eyebrow">Customer Love &amp; Order Notes</p>
+              <h2 id="love-title">Kind words, <em>mild roasts</em></h2>
+              <p class="section__lede">What happens after a piece leaves the table — and a pinboard to leave your own order note.</p>
+            </header>
+
+            <div class="quotes" id="reviews"></div>
+
+            <div class="pinboard" data-reveal>
+              <div class="pinboard__form">
+                <h3>Pin an order note</h3>
+                <p class="muted">Colours, deadlines, dramatic requests. Notes live on this device only — nothing is sent anywhere.</p>
+                <form id="note-form" novalidate>
+                  <div class="field">
+                    <label for="note-name" class="legend">Your name <small>(optional)</small></label>
+                    <input id="note-name" type="text" maxlength="30" autocomplete="off" aria-describedby="note-name-hint note-name-error" />
+                    <p class="field-hint" id="note-name-hint" aria-live="polite"></p>
+                    <p class="field-error" id="note-name-error" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label for="note-text" class="legend">Note <span class="counter" id="note-count">0/200</span></label>
+                    <textarea id="note-text" rows="4" maxlength="200" autocomplete="off" placeholder="e.g. Burgundy tote, needed by the 20th, please be dramatic." aria-describedby="note-text-hint note-text-error"></textarea>
+                    <p class="field-hint" id="note-text-hint" aria-live="polite"></p>
+                    <p class="field-error" id="note-text-error" role="alert"></p>
+                  </div>
+                  <button type="submit" class="btn btn--primary">Pin it</button>
+                  <p class="field-hint" id="note-storage-hint"></p>
+                </form>
+              </div>
+              <ul class="notes" id="note-board" aria-label="Pinned order notes"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ───────────── FAQ -->
+        <section class="section section--paper" id="faq" aria-labelledby="faq-title">
+          <div class="container container--narrow">
+            <header class="section__head" data-reveal>
+              <p class="eyebrow">Questions</p>
+              <h2 id="faq-title">Frequently <em>asked</em></h2>
+            </header>
+            <div class="faq" id="faq-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ═════════════ COOKIES PAGE (hash route #/cookies) ═════════════ -->
+    <main id="cookies-page" class="cookies" hidden>
+      <div class="container container--narrow">
+        <a class="back-link" href="#shop">← Back to the shelf</a>
+        <p class="eyebrow">Legal-ish, but readable</p>
+        <h1 id="cookies-title" tabindex="-1">Cookies &amp; <em>local storage</em></h1>
+        <p class="section__lede">Short version: this site sets <strong>no cookies</strong>, runs <strong>no analytics or ads</strong>, and has <strong>no database or accounts</strong>. The only things it can keep are a few small notes in your own browser, listed below.</p>
+
+        <section class="prose" aria-labelledby="cp-what">
+          <h2 id="cp-what">What we store &amp; why</h2>
+          <div class="table-wrap">
+            <table class="storage-table">
+              <thead>
+                <tr><th scope="col">Name</th><th scope="col">Where</th><th scope="col">Category</th><th scope="col">Why</th><th scope="col">Lasts</th><th scope="col">On this device</th></tr>
+              </thead>
+              <tbody id="storage-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="prose prefs" aria-labelledby="cp-prefs">
+          <h2 id="cp-prefs">Your choices</h2>
+          <div class="pref">
+            <div>
+              <p class="pref__name">Essential <span class="pill pill--essential">Always on</span></p>
+              <p class="muted">Remembers your choice here and skips the intro curtain in the same tab. The site can’t work politely without it.</p>
+            </div>
+            <label class="switch switch--locked"><input type="checkbox" checked disabled aria-label="Essential storage, always on" /><span></span></label>
+          </div>
+          <div class="pref">
+            <div>
+              <p class="pref__name">Functional <span class="pill pill--functional">Optional</span></p>
+              <p class="muted">Remember my Inquiry Bag and pinned order notes on this device, so they’re still here next time.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="cp-functional" aria-label="Remember my bag and notes on this device" /><span></span></label>
+          </div>
+          <p class="pref__status" id="cp-status" aria-live="polite"></p>
+          <div class="cookies__actions">
+            <button type="button" class="btn btn--primary" id="cp-save">Save preferences</button>
+            <button type="button" class="btn btn--ghost" id="cp-accept">Allow remembering</button>
+            <button type="button" class="btn btn--ghost" id="cp-essential">Essentials only</button>
+            <button type="button" class="btn btn--danger" id="cp-reset">Erase everything &amp; start over</button>
+          </div>
+        </section>
+
+        <section class="prose" aria-labelledby="cp-third">
+          <h2 id="cp-third">Third parties</h2>
+          <ul>
+            <li><strong>Google Fonts</strong> serves this site’s typefaces. Your browser contacts Google’s font servers to fetch them, which shares your IP address with Google. No cookies are set by us in the process.</li>
+            <li><strong>Instagram</strong> links open in a new tab with <code>noopener noreferrer</code>. Once you’re on Instagram, their own cookie and privacy rules apply.</li>
+            <li>Nothing you type here (name, notes, search) leaves your device. The order summary is only copied to your clipboard — you paste it into Instagram yourself.</li>
+          </ul>
+        </section>
+
+        <section class="prose" aria-labelledby="cp-manual">
+          <h2 id="cp-manual">Clearing it yourself</h2>
+          <p>You can also remove everything via your browser’s site-data settings, or use the “Erase everything” button above. Clearing storage resets the site to its first-visit state.</p>
+          <p class="muted">Policy version 1.0 — if we ever add something new (we’d have to tell you first), this page changes.</p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ═════════════ FOOTER ═════════════ -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <p class="footer__brand">Maalkin<em>_s</em></p>
+          <p class="footer__text">Handmade chaos, stitched with sarcasm. Crochet &amp; craft made to order, ordered by DM.</p>
+          <a class="btn btn--cream btn--sm" href="https://www.instagram.com/maalkin_s/" target="_blank" rel="noopener noreferrer">@maalkin_s on Instagram ↗</a>
+        </div>
+        <nav aria-label="Footer">
+          <p class="footer__head">Explore</p>
+          <ul>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#builder">Bouquet builder</a></li>
+            <li><a href="#how">How to order</a></li>
+            <li><a href="#popups">Pop-ups</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="footer__head">Fine print</p>
+          <ul>
+            <li><a href="#/cookies">Cookies &amp; local storage</a></li>
+            <li><a href="#/cookies">Cookie settings</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer__base">
+        <p>© Maalkin_s. Every stitch is handmade; every opinion is free.</p>
+        <p>No database. No tracking. Just yarn.</p>
+      </div>
+    </footer>
+
+    <!-- ═════════════ INQUIRY BAG DRAWER ═════════════ -->
+    <div class="backdrop" id="bag-backdrop" hidden></div>
+    <aside class="drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true" inert>
+      <header class="drawer__head">
+        <div>
+          <h2 id="bag-title">Your Inquiry Bag</h2>
+          <p class="muted">A wish-list that turns into a DM. No payment here.</p>
+        </div>
+        <button type="button" class="icon-btn" id="bag-close" aria-label="Close Inquiry Bag">✕</button>
+      </header>
+
+      <div class="drawer__body">
+        <div class="bag-empty" id="bag-empty">
+          <p class="bag-empty__title">Your bag is suspiciously empty.</p>
+          <p>Add a few pieces from the shelf or build a bouquet and they’ll show up here.</p>
+        </div>
+
+        <div id="bag-filled" hidden>
+          <ul class="bag-lines" id="bag-items"></ul>
+
+          <div class="field">
+            <label for="bag-name" class="legend">Your name <small>(optional)</small></label>
+            <input id="bag-name" type="text" maxlength="30" autocomplete="off" aria-describedby="bag-name-hint bag-name-error" />
+            <p class="field-hint" id="bag-name-hint" aria-live="polite"></p>
+            <p class="field-error" id="bag-name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="bag-notes" class="legend">Notes for Maalkin_s <span class="counter" id="bag-notes-count">0/200</span></label>
+            <textarea id="bag-notes" rows="3" maxlength="200" autocomplete="off" placeholder="Colours, deadline, gift wrap, dramatic requests…" aria-describedby="bag-notes-hint"></textarea>
+            <p class="field-hint" id="bag-notes-hint" aria-live="polite"></p>
+          </div>
+
+          <div class="summary">
+            <p class="legend">DM-ready summary</p>
+            <pre class="summary__text" id="bag-summary" tabindex="0" aria-label="Order summary preview"></pre>
+          </div>
+        </div>
+      </div>
+
+      <footer class="drawer__foot">
+        <div class="drawer__total"><span>Estimated total</span><strong id="bag-total">₹0</strong></div>
+        <button type="button" class="btn btn--primary btn--block" id="bag-copy">Copy order summary</button>
+        <button type="button" class="btn btn--cream-dark btn--block" id="bag-copy-dm">Copy &amp; open Instagram ↗</button>
+        <div class="drawer__row">
+          <button type="button" class="link-btn" id="bag-clear">Clear bag</button>
+          <p class="muted">Nothing is sent from this site — you paste it yourself.</p>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- ═════════════ QUICK VIEW ═════════════ -->
+    <dialog class="qv" id="quickview" aria-labelledby="qv-title">
+      <div class="qv__inner" id="qv-content"></div>
+    </dialog>
+
+    <!-- ═════════════ COOKIE BANNER ═════════════ -->
+    <section class="cookie-banner" id="cookie-banner" aria-labelledby="cb-title" hidden>
+      <p class="cookie-banner__title" id="cb-title">A tiny cookie note 🍪</p>
+      <p>No cookies, no tracking. May we remember your Inquiry Bag &amp; notes on this device? <a href="#/cookies">Details &amp; settings</a></p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="cb-accept">Yes, remember</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="cb-essential">Essentials only</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
