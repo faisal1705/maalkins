@@ -1,0 +1,75 @@
+/* ==========================================================================
+   motion.css — keyframes, staged entrances, scroll reveals, and the
+   prefers-reduced-motion override (instant, calm states; nothing moves).
+   ========================================================================== */
+
+@keyframes thread-draw { to { stroke-dashoffset: 0; } }
+@keyframes letter-in { to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+@keyframes word-up { from { transform: translateY(112%) rotate(4deg); } to { transform: none; } }
+@keyframes card-in { from { opacity: 0; translate: 0 26px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes pop-in { from { opacity: 0; scale: 0.88; } to { opacity: 1; scale: 1; } }
+@keyframes qv-in { from { opacity: 0; translate: 0 30px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes banner-in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+@keyframes bump { 0% { scale: 1; } 35% { scale: 1.5; } 100% { scale: 1; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes sway { 0%, 100% { rotate: 5deg; } 50% { rotate: 9deg; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes flow { to { background-position: 20px 0; } }
+@keyframes scroll-cue { 0% { top: -40%; } 100% { top: 110%; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 3px var(--amber), 0 0 0 3px rgba(233, 169, 75, 0.7); } 100% { box-shadow: 0 0 0 3px var(--amber), 0 0 0 16px rgba(233, 169, 75, 0); } }
+
+/* ───────────── Hero staging: start hidden, play once body.is-ready */
+.stage { opacity: 0; }
+.hero__title .word { transform: translateY(112%); }
+
+.is-ready .stage { animation: rise 0.95s calc(var(--d, 0) * 110ms + 100ms) var(--ease) forwards; }
+.is-ready .charm.stage {
+  animation: rise 0.95s calc(var(--d, 0) * 110ms + 100ms) var(--ease) forwards,
+             bob 6s ease-in-out calc(var(--d, 0) * 110ms + 1000ms) infinite;
+}
+.is-ready .charm--b.stage { animation-duration: 0.95s, 7s; }
+.is-ready .charm--c.stage { animation-duration: 0.95s, 5.5s; }
+.is-ready .hero__title .word { animation: word-up 1s calc(var(--d, 0) * 110ms + 100ms) var(--ease) forwards; }
+
+/* ───────────── Scroll reveals (see observeReveals in utils/motion.js) */
+[data-reveal] { opacity: 0; translate: 0 30px; transition: opacity 0.8s var(--ease), translate 0.8s var(--ease); transition-delay: var(--d, 0ms); }
+[data-reveal].in { opacity: 1; translate: 0 0; }
+.tl[data-reveal] { translate: 0 40px; }
+
+/* ───────────── Reduced motion: calm, instant, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* skip the opening curtain entirely */
+  .intro { display: none !important; }
+
+  /* everything visible at once */
+  .stage, .hero__title .word, [data-reveal] { opacity: 1 !important; translate: none !important; transform: none !important; }
+
+  /* continuous motion off */
+  .charm, .gift-tag, .marquee__track, .steps::before, .hero__scroll i::after, .tl--next .tl__dot { animation: none !important; }
+  .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; transform: none; }
+  .marquee__track span:nth-child(2) { display: none; }
+  .marquee { transform: none; margin: 0; }
+  .gift-tag { rotate: 7deg; }
+
+  /* no parallax / tilt / lift */
+  .scene__layer, .hero__thread, .hero__copy { transform: none !important; }
+  .card, .card:hover { transform: none !important; }
+  .card:hover .card__art svg, .card:hover .card__art img { transform: none; }
+  .step:hover, .tl__card:hover, .quote:hover, .note:hover, .btn:hover { transform: none; translate: none; }
+  .quote:hover, .note:hover { rotate: var(--tilt, var(--r, 0deg)); }
+  .scroll-thread { transition: none; }
+}
