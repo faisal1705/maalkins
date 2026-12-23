@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves this project under /maalkins/ (not the domain root).
+  base: '/maalkins/',
   plugins: [react(), tailwindcss(), viteSingleFile()],
   server: {
     allowedHosts: true,
