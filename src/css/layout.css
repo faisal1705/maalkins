@@ -215,6 +215,18 @@ body.page-cookies .site-header::after {
   .hero__title { font-size: clamp(2.8rem, 13vw, 4.4rem); }
 }
 
+@media (max-width: 560px) {
+  /* Give the headline and actions priority on narrow phones; keep the art clear
+     of the fixed header instead of letting its floating charms crowd the top. */
+  .hero { padding-top: calc(var(--header-h) + 1.25rem); }
+  .hero__inner { gap: 1.35rem; }
+  .hero__scene { width: min(78%, 300px); margin-top: 0; margin-bottom: 0; }
+  .hero__title { font-size: clamp(2.65rem, 12.2vw, 3.7rem); }
+  .hero__lede { font-size: 1.08rem; }
+  .hero__cta { gap: 0.65rem; }
+  .hero__facts { gap: 0.65rem 1.25rem; margin-top: 1.8rem; }
+}
+
 /* ───────────── Marquee */
 .marquee {
   position: relative; background: var(--kraft); background-image: var(--paper-grain); color: var(--wine-800); overflow: hidden;
